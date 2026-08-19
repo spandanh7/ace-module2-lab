@@ -58,7 +58,11 @@ export function getUserProfile () {
         if (!code) {
           throw new Error('Username is null')
         }
-        username = eval(code) // eslint-disable-line no-eval
+        if (code.length <= 100 && /^[0-9+\-*/%() \t.]+$/.test(code)) {
+          username = eval(code) // eslint-disable-line no-eval
+        } else {
+          throw new Error('Unsafe expression')
+        }
       } catch (err) {
         username = '\\' + username
       }
